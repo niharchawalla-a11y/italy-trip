@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adventures of NH in Italy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --terracotta:#C4563A;--terracotta-light:#F0D5CC;
+  --cobalt:#1B4F8A;--cobalt-light:#D4E5F7;
+  --lemon:#F2C94C;--lemon-light:#FEF7DC;
+  --cream:#FAF6F0;--sage:#6B8F71;--sand:#E8DDD0;
+  --dark:#2C2416;--muted:#7A6E64;--white:#FFFFFF;
+}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--dark);min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--sand);display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom)}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;padding:10px 0 8px;cursor:pointer;transition:all 0.2s;gap:4px;border:none;background:none}
+.nav-item .nav-icon{font-size:20px}
+.nav-item .nav-label{font-size:10px;font-weight:500;color:var(--muted);letter-spacing:0.3px}
+.nav-item.active .nav-label{color:var(--terracotta)}
+.nav-item.active .nav-icon{transform:translateY(-2px)}
+
+/* SCREENS */
+.screen{display:none;padding:0 0 90px;min-height:100vh;animation:fadeIn 0.3s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* HOME HERO */
+.home-hero{position:relative;height:340px;overflow:hidden;border-radius:0 0 28px 28px}
+.home-hero-img-inner{
+  width:100%;height:100%;
+  background:linear-gradient(to bottom,rgba(0,0,0,0.08) 0%,rgba(0,0,0,0.62) 100%),
+    linear-gradient(135deg,#0d2b4e 0%,#1B4F8A 35%,#C4563A 70%,#F2C94C 100%);
+  background-size:cover;background-position:center;
+}
+.home-hero-overlay{position:absolute;inset:0;padding:52px 22px 26px;display:flex;flex-direction:column;justify-content:space-between}
+.home-hero-top-row{display:flex;justify-content:space-between;align-items:center}
+.home-hero-explore{font-size:11px;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:1.5px;font-weight:500}
+.home-hero-location-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:20px;padding:5px 12px;font-size:12px;color:white;cursor:pointer}
+.home-hero-location-dot{width:7px;height:7px;border-radius:50%;background:#4A9EFF;flex-shrink:0}
+.home-notif-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:none}
+.hero-cam-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer}
+.home-hero-title{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;color:white;line-height:1;letter-spacing:-1px;margin-bottom:14px;text-shadow:0 2px 12px rgba(0,0,0,0.3)}
+.home-hero-subtitle{font-size:13px;color:rgba(255,255,255,0.8);margin-bottom:18px}
+.home-hero-explore-btn{display:inline-flex;align-items:center;gap:8px;background:#2D7EF8;color:white;border:none;border-radius:26px;padding:13px 28px;font-size:14px;font-weight:600;cursor:pointer}
+
+/* SECTION LABELS */
+.home-section-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:600;padding:20px 20px 10px}
+
+/* CAROUSEL */
+.carousel-wrap{margin:0 20px;position:relative;border-radius:20px;overflow:hidden}
+.carousel-track{display:flex;transition:transform 0.4s cubic-bezier(0.4,0,0.2,1)}
+.carousel-slide{flex-shrink:0;width:100%;height:220px;position:relative;border-radius:20px;overflow:hidden}
+.cs-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.cs-naples{background:linear-gradient(135deg,#8B2500,#C4563A,#E8843C,#F2C94C)}
+.cs-amalfi{background:linear-gradient(135deg,#0d3a6e,#1B4F8A,#2980b9,#5DADE2)}
+.cs-capri{background:linear-gradient(135deg,#0a4a3a,#0F6E56,#1a9e7a,#2ecc8f)}
+.cs-positano{background:linear-gradient(135deg,#6b1a4a,#a0306e,#c4567a,#e891b0)}
+.cs-sorrento{background:linear-gradient(135deg,#1a3a0a,#3d6b1a,#6b9a2e,#a0c94a)}
+.cs-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.08) 0%,rgba(0,0,0,0.55) 100%);display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.cs-top{display:flex;justify-content:space-between;align-items:flex-start}
+.cs-initials{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.25);border:2px solid rgba(255,255,255,0.6);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:white;letter-spacing:1px}
+.cs-deco{position:absolute;font-size:22px;opacity:0.35;pointer-events:none}
+.cs-location{font-size:10px;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.cs-caption{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:white;line-height:1.2}
+.carousel-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.c-dot{width:6px;height:6px;border-radius:50%;background:var(--sand);transition:all 0.3s;cursor:pointer}
+.c-dot.active{width:20px;border-radius:6px;background:var(--terracotta)}
+.carousel-arrows{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 10px;pointer-events:none}
+.c-arrow{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.25);border:none;color:white;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:all}
+
+/* DESTINATION CARDS */
+.dest-scroll{display:flex;gap:14px;padding:0 20px 4px;overflow-x:auto;scrollbar-width:none}
+.dest-scroll::-webkit-scrollbar{display:none}
+.dest-card{flex-shrink:0;width:200px;border-radius:20px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.12);cursor:pointer;transition:transform 0.2s}
+.dest-card:hover{transform:translateY(-3px)}
+.dest-card-img{width:100%;height:130px;display:flex;align-items:center;justify-content:center;font-size:48px}
+.dest-card-naples{background:linear-gradient(135deg,#8B4513,#C4563A,#E8A87C)}
+.dest-card-sorrento{background:linear-gradient(135deg,#1B4F8A,#2E86C1,#5DADE2)}
+.dest-card-body{background:white;padding:12px 14px}
+.dest-card-name{font-size:15px;font-weight:600}
+.dest-card-dates{font-size:11px;color:var(--muted);margin-top:2px}
+.dest-card-tags{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.dest-tag{background:var(--cream);border-radius:20px;padding:3px 9px;font-size:11px;color:var(--dark);border:1px solid var(--sand)}
+.dest-tag.active{background:var(--terracotta);color:white;border-color:var(--terracotta)}
+
+/* EXPERIENCE CARDS */
+.exp-scroll{display:flex;gap:14px;padding:0 20px 4px;overflow-x:auto;scrollbar-width:none}
+.exp-scroll::-webkit-scrollbar{display:none}
+.exp-card{flex-shrink:0;width:160px;border-radius:16px;overflow:hidden;position:relative;height:200px;cursor:pointer;transition:transform 0.2s}
+.exp-card:hover{transform:scale(1.02)}
+.exp-card-bg{width:100%;height:100%;background-size:cover;background-position:center}
+.exp-capri{background:linear-gradient(160deg,#1a6b9a,#0d4a6b,#0a3550)}
+.exp-amalfi{background:linear-gradient(160deg,#f0a500,#c4563a,#8b2500)}
+.exp-cook{background:linear-gradient(160deg,#2d8a4e,#1a5c33,#0d3a1f)}
+.exp-positano{background:linear-gradient(160deg,#c4407a,#8b2655,#5a1538)}
+.exp-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.75) 0%,transparent 50%);padding:12px;display:flex;flex-direction:column;justify-content:flex-end}
+.exp-emoji{font-size:28px;position:absolute;top:16px;left:14px}
+.exp-date{font-size:10px;color:rgba(255,255,255,0.75);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px}
+.exp-name{font-size:14px;font-weight:600;color:white;line-height:1.2}
+
+/* QUOTE */
+.home-quote{margin:0 20px;padding:16px 20px;background:white;border-radius:0 14px 14px 0;border:1px solid var(--sand);border-left:3px solid var(--terracotta)}
+.home-quote-mark{font-family:'Playfair Display',serif;font-size:32px;color:var(--terracotta);line-height:0.6;margin-bottom:8px}
+.home-quote-text{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:var(--dark);line-height:1.6}
+.home-quote-attr{font-size:11px;color:var(--muted);margin-top:8px}
+
+/* POPUP CARD */
+.home-popup-card{margin:0 20px;background:white;border-radius:20px;overflow:hidden;border:1px solid var(--sand);cursor:pointer;transition:transform 0.15s}
+.home-popup-card:hover{transform:translateY(-2px)}
+.popup-img-row{display:flex;gap:2px;height:110px}
+.popup-img-main{flex:1.5;display:flex;align-items:center;justify-content:center;font-size:44px;background-size:cover;background-position:center}
+.popup-img-side{flex:1;display:flex;flex-direction:column;gap:2px}
+.popup-img-small{flex:1;display:flex;align-items:center;justify-content:center;font-size:28px;position:relative;background-size:cover;background-position:center}
+.popup-img-more{position:absolute;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;color:white;font-size:14px;font-weight:600}
+.popup-body{padding:14px 16px}
+.popup-location{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:4px}
+.popup-title{font-size:16px;font-weight:600}
+.popup-desc{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.popup-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.popup-rating{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:500}
+.popup-continue{background:var(--terracotta);color:white;border:none;border-radius:20px;padding:7px 16px;font-size:12px;font-weight:500;cursor:pointer}
+.home-reminder-btn{margin:16px 20px 0;background:var(--dark);color:white;border-radius:16px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:500;cursor:pointer;gap:10px}
+
+/* ITINERARY */
+.itin-header{background:white;padding:50px 20px 0;border-bottom:1px solid var(--sand)}
+.itin-header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.itin-back-btn{width:34px;height:34px;border-radius:50%;background:var(--cream);border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.itin-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--dark)}
+.itin-add-btn{background:var(--terracotta);color:white;border:none;border-radius:20px;padding:7px 14px;font-size:12px;font-weight:500;cursor:pointer}
+.city-tabs{display:flex;padding:0 20px;gap:0}
+.city-tab{flex:0 0 auto;padding:10px 18px;border:none;background:none;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;transition:all 0.2s}
+.city-tab.active{color:var(--dark);border-bottom-color:var(--terracotta);font-weight:600}
+.day-strip-wrap{background:white;padding:14px 20px;border-bottom:1px solid var(--sand)}
+.day-strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+.day-strip::-webkit-scrollbar{display:none}
+.day-pill{flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding:8px 14px;border-radius:20px;cursor:pointer;border:1.5px solid var(--sand);background:white;transition:all 0.2s;min-width:52px}
+.day-pill.active{background:var(--terracotta);border-color:var(--terracotta)}
+.day-pill .dp-num{font-size:15px;font-weight:700;color:var(--muted);line-height:1}
+.day-pill .dp-day{font-size:10px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:0.5px}
+.day-pill.active .dp-num,.day-pill.active .dp-day{color:white}
+.timeline{padding:16px 20px 0}
+.tl-day-header{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--dark);margin-bottom:4px}
+.tl-day-sub{font-size:12px;color:var(--muted);margin-bottom:20px}
+.tl-item{display:flex;gap:14px;position:relative}
+.tl-left{display:flex;flex-direction:column;align-items:center;width:42px;flex-shrink:0}
+.tl-time{font-size:11px;color:var(--muted);font-weight:500;white-space:nowrap;margin-bottom:6px;text-align:center}
+.tl-dot{width:10px;height:10px;border-radius:50%;background:var(--terracotta);border:2px solid white;outline:1.5px solid var(--terracotta);flex-shrink:0;z-index:1}
+.tl-dot.blue{background:var(--cobalt);outline-color:var(--cobalt)}
+.tl-dot.green{background:var(--sage);outline-color:var(--sage)}
+.tl-line{flex:1;width:1.5px;background:var(--sand);margin-top:2px;min-height:20px}
+.tl-card{flex:1;background:white;border-radius:16px;border:1px solid var(--sand);margin-bottom:12px;overflow:hidden;cursor:pointer;transition:box-shadow 0.2s}
+.tl-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.08)}
+.tl-card-body{padding:13px 15px}
+.tl-card-tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tl-card-name{font-size:15px;font-weight:600;color:var(--dark);line-height:1.3}
+.tl-card-detail{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.tl-card-pills{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tl-pill{background:var(--cream);border:1px solid var(--sand);border-radius:20px;padding:3px 10px;font-size:11px;color:var(--dark)}
+.tl-bp{background:var(--cobalt);border-radius:14px;padding:14px 15px;margin-bottom:12px;cursor:pointer;flex:1}
+.tl-bp.green{background:#0F6E56}
+.tl-bp-airline{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.65);margin-bottom:3px}
+.tl-bp-route{font-size:15px;font-weight:600;color:white;margin-bottom:10px}
+.tl-bp-row{display:flex;align-items:center;gap:6px}
+.tl-bp-info{flex:1}
+.tl-bp-label{font-size:9px;text-transform:uppercase;color:rgba(255,255,255,0.6)}
+.tl-bp-val{font-size:14px;font-weight:600;color:white}
+.tl-bp-divider{flex:2;text-align:center;font-size:16px}
+.tl-bp-expand{font-size:11px;color:rgba(255,255,255,0.75);background:rgba(255,255,255,0.15);padding:3px 10px;border-radius:20px;cursor:pointer;white-space:nowrap}
+.tl-bp-tickets{display:none;margin-top:12px;border-top:1px dashed rgba(255,255,255,0.3);padding-top:12px}
+.tl-bp-ticket{background:rgba(255,255,255,0.1);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.tl-bp-ticket-header{display:flex;justify-content:space-between;margin-bottom:6px}
+.tl-bp-pax{font-size:13px;font-weight:600;color:white}
+.tl-bp-num{font-size:12px;color:var(--lemon);font-weight:600}
+.tl-bp-trow{display:flex;gap:14px;flex-wrap:wrap}
+.tl-bp-tlabel{font-size:9px;text-transform:uppercase;color:rgba(255,255,255,0.55);display:block}
+.tl-bp-tval{font-size:12px;color:white;font-weight:500}
+.tl-bp-note{font-size:11px;color:rgba(255,255,255,0.6);margin-top:10px;line-height:1.5}
+.tl-booking{flex:1;background:white;border:1.5px solid var(--terracotta-light);border-radius:14px;padding:13px 15px;margin-bottom:12px;cursor:pointer}
+.tl-bk-op{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:2px}
+.tl-bk-title{font-size:14px;font-weight:600;color:var(--dark)}
+.tl-bk-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.tl-bk-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tl-bk-pill{background:var(--cream);border:1px solid var(--sand);border-radius:20px;padding:3px 9px;font-size:11px}
+.tl-bk-details{display:none;margin-top:12px;border-top:1px solid var(--sand);padding-top:12px}
+.tl-bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tl-bk-dlabel{font-size:10px;text-transform:uppercase;color:var(--muted);display:block}
+.tl-bk-dval{font-size:13px;font-weight:500;color:var(--dark)}
+.tl-bk-incs{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tl-bk-inc{background:var(--lemon-light);border-radius:20px;padding:3px 9px;font-size:11px}
+.add-activity-btn{width:100%;border:1.5px dashed var(--sand);background:none;border-radius:10px;padding:10px;font-size:13px;color:var(--muted);cursor:pointer;margin-bottom:16px}
+
+/* MEMORIES */
+.memory-header{background:var(--cobalt);padding:50px 24px 24px;color:white}
+.memory-header h1{font-family:'Playfair Display',serif;font-size:26px;font-weight:600}
+.memory-header p{font-size:13px;opacity:0.85;margin-top:4px}
+.upload-area{margin:20px;border:2px dashed var(--cobalt-light);border-radius:20px;padding:30px 20px;text-align:center;background:white;cursor:pointer;transition:all 0.2s}
+.upload-area:hover{border-color:var(--cobalt);background:var(--cobalt-light)}
+.upload-icon{font-size:36px;margin-bottom:10px}
+.upload-text{font-size:15px;font-weight:500;color:var(--cobalt)}
+.upload-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.memory-grid{padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.memory-item{border-radius:16px;overflow:hidden;background:white;box-shadow:0 2px 8px rgba(0,0,0,0.08);cursor:pointer;transition:transform 0.2s}
+.memory-item:hover{transform:scale(1.02)}
+.memory-img{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:36px}
+.memory-caption{padding:10px 12px}
+.memory-cap-title{font-size:13px;font-weight:500}
+.memory-cap-date{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* BUCKET LIST */
+.bucket-header{background:var(--sage);padding:50px 24px 24px;color:white}
+.bucket-header h1{font-family:'Playfair Display',serif;font-size:26px;font-weight:600}
+.bucket-header p{font-size:13px;opacity:0.85;margin-top:4px}
+.progress-bar-wrap{margin:20px;background:white;border-radius:16px;padding:16px 18px}
+.progress-label{display:flex;justify-content:space-between;margin-bottom:8px}
+.progress-label span{font-size:13px;font-weight:500}
+.progress-label .progress-count{color:var(--sage)}
+.progress-track{background:var(--sand);border-radius:8px;height:10px;overflow:hidden}
+.progress-fill{background:var(--sage);height:100%;border-radius:8px;transition:width 0.4s ease}
+.bucket-categories{padding:0 20px}
+.bucket-cat-title{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:16px 0 8px;font-weight:600}
+.bucket-item{background:white;border-radius:12px;padding:14px 16px;margin-bottom:8px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all 0.2s;box-shadow:0 1px 4px rgba(0,0,0,0.05)}
+.bucket-item.done{opacity:0.6}
+.bucket-check{width:24px;height:24px;border-radius:50%;border:2px solid var(--sand);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;transition:all 0.2s}
+.bucket-item.done .bucket-check{background:var(--sage);border-color:var(--sage)}
+.bucket-icon{font-size:18px}
+.bucket-text{flex:1;font-size:14px}
+.bucket-item.done .bucket-text{text-decoration:line-through;color:var(--muted)}
+
+/* NOTIFICATIONS */
+.notif-screen-header{background:var(--dark);padding:50px 24px 24px;color:white}
+.notif-screen-header h1{font-family:'Playfair Display',serif;font-size:26px;font-weight:600}
+.notif-list{padding:16px 20px}
+.notif-item{background:white;border-radius:16px;padding:14px 16px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 1px 6px rgba(0,0,0,0.06);position:relative}
+.notif-dot{width:10px;height:10px;border-radius:50%;background:var(--terracotta);position:absolute;top:16px;right:16px}
+.notif-dot.read{background:var(--sand)}
+.notif-item-icon{font-size:28px}
+.notif-item-body{flex:1}
+.notif-item-title{font-size:14px;font-weight:600}
+.notif-item-msg{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.4}
+.notif-item-time{font-size:11px;color:var(--sand);margin-top:6px}
+.add-notif-btn{margin:0 20px 20px;width:calc(100% - 40px);background:var(--dark);color:white;border:none;border-radius:14px;padding:14px;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* ATTACHMENTS */
+.tl-attachments{margin-top:4px;margin-bottom:12px}
+.tl-attach-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 15px;background:white;border:1px solid var(--sand);border-radius:12px;cursor:pointer;transition:all 0.2s}
+.tl-attach-bar:hover{border-color:var(--cobalt)}
+.tl-attach-bar-left{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--dark)}
+.tl-attach-bar-count{font-size:11px;color:var(--muted)}
+.tl-attach-list{margin-top:6px;display:flex;flex-direction:column;gap:6px}
+.tl-attach-item{display:flex;align-items:center;gap:10px;padding:10px 14px;background:white;border:1px solid var(--sand);border-radius:12px;cursor:pointer;transition:all 0.2s}
+.tl-attach-item:hover{border-color:var(--cobalt);background:var(--cobalt-light)}
+.tl-attach-icon{font-size:22px;flex-shrink:0}
+.tl-attach-info{flex:1;min-width:0}
+.tl-attach-name{font-size:13px;font-weight:500;color:var(--dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-attach-meta{font-size:11px;color:var(--muted);margin-top:1px}
+.tl-attach-del{background:none;border:none;font-size:16px;color:var(--muted);cursor:pointer;padding:4px;flex-shrink:0}
+.tl-attach-del:hover{color:var(--terracotta)}
+.tl-attach-add{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border:1.5px dashed var(--sand);border-radius:12px;background:none;font-size:13px;color:var(--muted);cursor:pointer;width:100%;margin-top:4px;transition:all 0.2s}
+.tl-attach-add:hover{border-color:var(--cobalt);color:var(--cobalt)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:white;border-radius:24px 24px 0 0;padding:24px 24px 40px;width:100%;max-width:480px;animation:slideUp 0.3s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:40px;height:4px;background:var(--sand);border-radius:4px;margin:0 auto 20px}
+.modal-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;margin-bottom:16px}
+.modal input,.modal textarea{width:100%;border:1.5px solid var(--sand);border-radius:10px;padding:12px 14px;font-size:14px;font-family:'Inter',sans-serif;outline:none;margin-bottom:12px;color:var(--dark)}
+.modal input:focus,.modal textarea:focus{border-color:var(--cobalt)}
+.modal textarea{min-height:80px;resize:vertical}
+.modal-submit{width:100%;background:var(--terracotta);color:white;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:500;cursor:pointer;margin-top:4px}
+.modal-close{float:right;background:var(--sand);border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+
+<!-- HOME SCREEN -->
+<div class="screen active" id="screen-home">
+  <div class="home-hero">
+    <div class="home-hero-img-inner" id="hero-bg"></div>
+    <div class="home-hero-overlay">
+      <div class="home-hero-top-row">
+        <div>
+          <div class="home-hero-explore">Explore</div>
+          <div class="home-hero-location-pill"><div class="home-hero-location-dot"></div>Italy, Amalfi Coast &nbsp;▾</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="hero-cam-btn" onclick="document.getElementById('hero-img-upload').click()">📷</button>
+          <input type="file" id="hero-img-upload" accept="image/*" style="display:none" onchange="setHeroImg(this)">
+          <button class="home-notif-btn" onclick="showScreen('notifications',document.querySelectorAll('.nav-item')[4])">🔔</button>
+        </div>
+      </div>
+      <div>
+        <div class="home-hero-subtitle">Plan your luxurious vacation</div>
+        <div class="home-hero-title">Naples &<br>Sorrento</div>
+        <button class="home-hero-explore-btn" onclick="showScreen('itinerary',document.querySelectorAll('.nav-item')[1])">Explore &nbsp;›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMORY TABS + CAROUSEL -->
+  <div class="home-section-label" style="padding-top:16px">Our Italy memories</div>
+  <div style="display:flex;align-items:center;gap:0;padding:0 20px;overflow-x:auto;scrollbar-width:none" id="memory-tab-bar"></div>
+  <div style="position:relative;margin-top:10px">
+    <div class="carousel-wrap">
+      <div class="carousel-track" id="carousel-track"></div>
+      <div class="carousel-arrows">
+        <button class="c-arrow" onclick="moveCarousel(-1)">‹</button>
+        <button class="c-arrow" onclick="moveCarousel(1)">›</button>
+      </div>
+    </div>
+    <div class="carousel-dots" id="carousel-dots"></div>
+    <input type="file" id="photo-upload" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(event)">
+  </div>
+  <div style="margin:10px 20px 0;display:flex;gap:10px">
+    <button onclick="document.getElementById('photo-upload').click()" style="flex:1;background:var(--terracotta);color:white;border:none;border-radius:14px;padding:12px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">📷 Add photos</button>
+    <button onclick="removeCurrentPhoto()" style="background:var(--sand);color:var(--dark);border:none;border-radius:14px;padding:12px 16px;font-size:13px;cursor:pointer">🗑️</button>
+    <button onclick="openAddTab()" style="background:var(--cobalt);color:white;border:none;border-radius:14px;padding:12px 16px;font-size:13px;cursor:pointer">＋ Tab</button>
+  </div>
+
+  <!-- DESTINATIONS -->
+  <div class="home-section-label">Your destinations</div>
+  <div class="dest-scroll">
+    <div class="dest-card" onclick="showScreen('itinerary',document.querySelectorAll('.nav-item')[1])">
+      <div class="dest-card-img dest-card-naples" id="naples-dest-img" onclick="event.stopPropagation();document.getElementById('naples-img-upload').click()"><span id="naples-dest-emoji">🏛️</span></div>
+      <input type="file" id="naples-img-upload" accept="image/*" style="display:none" onchange="setDestImg('naples',this)">
+      <div class="dest-card-body">
+        <div class="dest-card-name">Naples</div>
+        <div class="dest-card-dates">May 1 – 4 · 4 days</div>
+        <div class="dest-card-tags"><span class="dest-tag active">Hotels</span><span class="dest-tag">Food</span><span class="dest-tag">Bars</span></div>
+      </div>
+    </div>
+    <div class="dest-card" onclick="showScreen('itinerary',document.querySelectorAll('.nav-item')[1]);setTimeout(function(){document.querySelectorAll('.city-tab')[1].click()},150)">
+      <div class="dest-card-img dest-card-sorrento" id="sorrento-dest-img" onclick="event.stopPropagation();document.getElementById('sorrento-img-upload').click()"><span id="sorrento-dest-emoji">🌊</span></div>
+      <input type="file" id="sorrento-img-upload" accept="image/*" style="display:none" onchange="setDestImg('sorrento',this)">
+      <div class="dest-card-body">
+        <div class="dest-card-name">Sorrento</div>
+        <div class="dest-card-dates">May 4 – 10 · 6 days</div>
+        <div class="dest-card-tags"><span class="dest-tag active">Capri</span><span class="dest-tag">Amalfi</span><span class="dest-tag">Positano</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCES -->
+  <div class="home-section-label">Highlights & experiences</div>
+  <div class="exp-scroll">
+    <div class="exp-card" onclick="document.getElementById('exp-img-0').click()">
+      <div class="exp-card-bg exp-capri" id="exp-bg-0"></div>
+      <div class="exp-overlay"><div class="exp-emoji" id="exp-emoji-0">🚢</div><div class="exp-date">May 5</div><div class="exp-name">Capri Day Trip</div></div>
+      <input type="file" id="exp-img-0" accept="image/*" style="display:none" onchange="setExpImg(0,this)">
+    </div>
+    <div class="exp-card" onclick="document.getElementById('exp-img-1').click()">
+      <div class="exp-card-bg exp-amalfi" id="exp-bg-1"></div>
+      <div class="exp-overlay"><div class="exp-emoji" id="exp-emoji-1">🍋</div><div class="exp-date">May 6</div><div class="exp-name">Amalfi Town</div></div>
+      <input type="file" id="exp-img-1" accept="image/*" style="display:none" onchange="setExpImg(1,this)">
+    </div>
+    <div class="exp-card" onclick="document.getElementById('exp-img-2').click()">
+      <div class="exp-card-bg exp-cook" id="exp-bg-2"></div>
+      <div class="exp-overlay"><div class="exp-emoji" id="exp-emoji-2">👨‍🍳</div><div class="exp-date">May 7</div><div class="exp-name">Cooking Class</div></div>
+      <input type="file" id="exp-img-2" accept="image/*" style="display:none" onchange="setExpImg(2,this)">
+    </div>
+    <div class="exp-card" onclick="document.getElementById('exp-img-3').click()">
+      <div class="exp-card-bg exp-positano" id="exp-bg-3"></div>
+      <div class="exp-overlay"><div class="exp-emoji" id="exp-emoji-3">🌸</div><div class="exp-date">May 8</div><div class="exp-name">Positano</div></div>
+      <input type="file" id="exp-img-3" accept="image/*" style="display:none" onchange="setExpImg(3,this)">
+    </div>
+  </div>
+
+  <!-- CITY POPUP CARDS -->
+  <div class="home-section-label">Explore your cities</div>
+  <div class="home-popup-card" onclick="showScreen('itinerary',document.querySelectorAll('.nav-item')[1])">
+    <div class="popup-img-row">
+      <div class="popup-img-main" id="popup-naples-1" style="background:linear-gradient(135deg,#C4563A,#8B4513)" onclick="event.stopPropagation();document.getElementById('popup-n1-upload').click()">🍕<input type="file" id="popup-n1-upload" accept="image/*" style="display:none" onchange="setPopupImg('popup-naples-1',this)"></div>
+      <div class="popup-img-side">
+        <div class="popup-img-small" id="popup-naples-2" style="background:linear-gradient(135deg,#F2C94C,#E8A87C)" onclick="event.stopPropagation();document.getElementById('popup-n2-upload').click()">🏛️<input type="file" id="popup-n2-upload" accept="image/*" style="display:none" onchange="setPopupImg('popup-naples-2',this)"></div>
+        <div class="popup-img-small" id="popup-naples-3" style="background:linear-gradient(135deg,#1B4F8A,#5DADE2)" onclick="event.stopPropagation();document.getElementById('popup-n3-upload').click()"><div class="popup-img-more">10+</div><input type="file" id="popup-n3-upload" accept="image/*" style="display:none" onchange="setPopupImg('popup-naples-3',this)"></div>
+      </div>
+    </div>
+    <div class="popup-body">
+      <div class="popup-location">📍 Naples · May 1–4</div>
+      <div class="popup-title">The City of Pizza & Soul</div>
+      <div class="popup-desc">Spaccanapoli, Castel dell'Ovo, negroni bars & the best pizza of your life...</div>
+      <div class="popup-footer"><div class="popup-rating">⭐ 4.9 &nbsp;<span style="color:var(--muted);font-weight:400">Naples</span></div><button class="popup-continue">View days →</button></div>
+    </div>
+  </div>
+
+  <div style="height:14px"></div>
+
+  <div class="home-popup-card" onclick="showScreen('itinerary',document.querySelectorAll('.nav-item')[1]);setTimeout(function(){document.querySelectorAll('.city-tab')[1].click()},150)">
+    <div class="popup-img-row">
+      <div class="popup-img-main" id="popup-sorrento-1" style="background:linear-gradient(135deg,#1B4F8A,#2E86C1)" onclick="event.stopPropagation();document.getElementById('popup-s1-upload').click()">🌊<input type="file" id="popup-s1-upload" accept="image/*" style="display:none" onchange="setPopupImg('popup-sorrento-1',this)"></div>
+      <div class="popup-img-side">
+        <div class="popup-img-small" id="popup-sorrento-2" style="background:linear-gradient(135deg,#6B8F71,#2d8a4e)" onclick="event.stopPropagation();document.getElementById('popup-s2-upload').click()">🍋<input type="file" id="popup-s2-upload" accept="image/*" style="display:none" onchange="setPopupImg('popup-sorrento-2',this)"></div>
+        <div class="popup-img-small" id="popup-sorrento-3" style="background:linear-gradient(135deg,#F2C94C,#f0a500)" onclick="event.stopPropagation();document.getElementById('popup-s3-upload').click()"><div class="popup-img-more">10+</div><input type="file" id="popup-s3-upload" accept="image/*" style="display:none" onchange="setPopupImg('popup-sorrento-3',this)"></div>
+      </div>
+    </div>
+    <div class="popup-body">
+      <div class="popup-location">📍 Sorrento · May 4–10</div>
+      <div class="popup-title">Amalfi Coast HQ</div>
+      <div class="popup-desc">Capri, Amalfi town, Positano, cooking class & Michelin dinners by the sea...</div>
+      <div class="popup-footer"><div class="popup-rating">⭐ 4.9 &nbsp;<span style="color:var(--muted);font-weight:400">Sorrento</span></div><button class="popup-continue">View days →</button></div>
+    </div>
+  </div>
+
+  <div class="home-section-label">Quote of the day</div>
+  <div class="home-quote">
+    <div class="home-quote-mark">"</div>
+    <div class="home-quote-text">Life is a combination of magic and pasta.</div>
+    <div class="home-quote-attr">— Federico Fellini</div>
+  </div>
+  <div class="home-reminder-btn" onclick="showScreen('notifications',document.querySelectorAll('.nav-item')[4])"><span>🔔</span><span>3 trip reminders — tap to view</span><span>›</span></div>
+  <div style="height:8px"></div>
+</div>
+
+<!-- ITINERARY SCREEN -->
+<div class="screen" id="screen-itinerary">
+  <div class="itin-header">
+    <div class="itin-header-top">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="itin-back-btn" onclick="showScreen('home',document.querySelectorAll('.nav-item')[0])">←</button>
+        <div class="itin-title">Our Itinerary</div>
+      </div>
+      <button class="itin-add-btn" onclick="openAddActivity(event)">+ Add</button>
+    </div>
+    <div class="city-tabs">
+      <button class="city-tab active" id="ctab-naples" onclick="switchCity('naples',this)">🏛️ Naples</button>
+      <button class="city-tab" id="ctab-sorrento" onclick="switchCity('sorrento',this)">🌊 Sorrento</button>
+    </div>
+  </div>
+  <div class="day-strip-wrap"><div class="day-strip" id="day-strip"></div></div>
+  <div style="background:var(--cream);padding-bottom:8px">
+    <div class="timeline" id="timeline-content"></div>
+  </div>
+</div>
+
+<!-- MEMORIES SCREEN -->
+<div class="screen" id="screen-memories">
+  <div class="memory-header"><h1>Our Memories</h1><p>Every moment, captured forever 📸</p></div>
+  <div class="upload-area" onclick="openAddMemory()">
+    <div class="upload-icon">📷</div>
+    <div class="upload-text">Add a Memory</div>
+    <div class="upload-sub">Tap to upload a photo from your trip</div>
+  </div>
+  <div class="memory-grid" id="memory-grid">
+    <div class="memory-item"><div class="memory-img" style="background:#F0D5CC">🌆</div><div class="memory-caption"><div class="memory-cap-title">Arriving in Naples</div><div class="memory-cap-date">1 May 2025</div></div></div>
+    <div class="memory-item"><div class="memory-img" style="background:#D4E5F7">🏛️</div><div class="memory-caption"><div class="memory-cap-title">Pompeii ruins</div><div class="memory-cap-date">2 May 2025</div></div></div>
+    <div class="memory-item"><div class="memory-img" style="background:#FEF7DC">🍕</div><div class="memory-caption"><div class="memory-cap-title">Best pizza ever</div><div class="memory-cap-date">1 May 2025</div></div></div>
+    <div class="memory-item" style="border:2px dashed #E8DDD0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:140px;cursor:pointer;border-radius:16px" onclick="openAddMemory()"><div style="font-size:28px;color:#C8C0B8">+</div><div style="font-size:12px;color:#7A6E64;margin-top:4px">Add photo</div></div>
+  </div>
+</div>
+
+<!-- BUCKET LIST SCREEN -->
+<div class="screen" id="screen-bucket">
+  <div class="bucket-header"><h1>Bucket List</h1><p>Things to eat, see & do 🤌</p></div>
+  <div class="progress-bar-wrap">
+    <div class="progress-label"><span>Trip progress</span><span class="progress-count" id="progress-text">0 / 12 done</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+  <div class="bucket-categories">
+    <div class="bucket-cat-title">🍽️ Food & Drink</div>
+    <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span class="bucket-icon">🍕</span><span class="bucket-text">Eat authentic Neapolitan pizza</span></div>
+    <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span class="bucket-icon">🍋</span><span class="bucket-text">Drink fresh limoncello in Amalfi</span></div>
+    <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span class="bucket-icon">🍝</span><span class="bucket-text">Make pasta in a cooking class</span></div>
+    <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span class="bucket-icon">☕</span><span class="bucket-text">Have a proper Italian espresso</span></div>
+    <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span class="bucket-icon">🍦</span><span class="bucket-text">Try gelato in every city</span></div>
+    <div class="bucket-cat-title">🌊 Experiences</div>
+    <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span class="bucket-icon">💎</span><span class="bucket-text">Visit the Blue Grotto in Capri</span></div>
+    <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span class="bucket-icon">🌅</span><span class="bucket-text">Watch sunset over the Bay of Naples</span></div>
+    <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span class="bucket-icon">🏖️</span><span class="bucket-text">Swim in the Tyrrhenian Sea</span></div>
+    <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span class="bucket-icon">📸</span><span class="bucket-text">Take the perfect Positano photo</span></div>
+    <div class="bucket-cat-title">🏛️ Culture</div>
+    <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span class="bucket-icon">🏛️</span><span class="bucket-text">Walk through ancient Pompeii</span></div>
+    <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span class="bucket-icon">⛪</span><span class="bucket-text">Visit Amalfi Cathedral</span></div>
+    <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span class="bucket-icon">🛒</span><span class="bucket-text">Shop at a local Italian market</span></div>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS SCREEN -->
+<div class="screen" id="screen-notifications">
+  <div class="notif-screen-header"><h1>Reminders</h1><p style="font-size:13px;opacity:0.7;margin-top:4px">Trip alerts & notes</p></div>
+  <div class="notif-list" id="notif-list">
+    <div class="notif-item"><div class="notif-dot"></div><div class="notif-item-icon">⛴️</div><div class="notif-item-body"><div class="notif-item-title">Capri ferry — book ahead!</div><div class="notif-item-msg">Book the Blue Grotto boat tour in advance — it sells out fast in May.</div><div class="notif-item-time">Trip reminder · May 5</div></div></div>
+    <div class="notif-item"><div class="notif-dot"></div><div class="notif-item-icon">👨‍🍳</div><div class="notif-item-body"><div class="notif-item-title">Cooking class confirmed</div><div class="notif-item-msg">Your Sorrento cooking class is on May 7. Bring an apron and appetite!</div><div class="notif-item-time">Trip reminder · May 7</div></div></div>
+    <div class="notif-item"><div class="notif-dot read"></div><div class="notif-item-icon">🌸</div><div class="notif-item-body"><div class="notif-item-title">Positano tip</div><div class="notif-item-msg">Wear comfortable shoes — lots of steps! Take the early boat to beat the crowds.</div><div class="notif-item-time">Trip tip · May 8</div></div></div>
+  </div>
+  <button class="add-notif-btn" onclick="openAddNotif()"><span>🔔</span> Add reminder</button>
+</div>
+
+<!-- MAP SCREEN -->
+<div class="screen" id="screen-map">
+  <div style="background:white;padding:50px 20px 0;border-bottom:1px solid var(--sand)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600">Trip Map</div>
+      <div style="font-size:12px;color:var(--muted)">34 locations</div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:14px">Tap any location to open in Google Maps</div>
+    <!-- FILTER PILLS -->
+    <div style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:14px">
+      <button class="map-fpill active" onclick="filterMap('all',this)">All</button>
+      <button class="map-fpill" onclick="filterMap('hotel',this)">🏨 Hotels</button>
+      <button class="map-fpill" onclick="filterMap('food',this)">🍽️ Food</button>
+      <button class="map-fpill" onclick="filterMap('bar',this)">🍹 Bars</button>
+      <button class="map-fpill" onclick="filterMap('culture',this)">🏛️ Culture</button>
+      <button class="map-fpill" onclick="filterMap('ferry',this)">⛴️ Ferries</button>
+      <button class="map-fpill" onclick="filterMap('experience',this)">✨ Experiences</button>
+    </div>
+  </div>
+
+  <!-- DIRECTIONS BANNER -->
+  <div style="margin:14px 20px 0;background:var(--cobalt);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer" onclick="openDirectionsFromHere()">
+    <span style="font-size:24px">📍</span>
+    <div style="flex:1">
+      <div style="font-size:13px;font-weight:600;color:white">Get directions from your location</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.75);margin-top:2px">Opens Google Maps with your current position</div>
+    </div>
+    <span style="font-size:18px;color:rgba(255,255,255,0.8)">›</span>
+  </div>
+
+  <!-- SEARCH -->
+  <div style="padding:14px 20px 0">
+    <div style="position:relative">
+      <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px">🔍</span>
+      <input type="text" id="map-search" placeholder="Search locations..." oninput="searchLocations(this.value)"
+        style="width:100%;padding:11px 14px 11px 42px;border:1.5px solid var(--sand);border-radius:12px;font-size:14px;font-family:'Inter',sans-serif;outline:none;background:white;color:var(--dark)">
+    </div>
+  </div>
+
+  <!-- LOCATION LIST -->
+  <div style="padding:8px 20px 20px" id="map-location-list"></div>
+</div>
+
+<style>
+.map-fpill{flex-shrink:0;border:1.5px solid var(--sand);background:white;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.map-fpill.active{background:var(--terracotta);border-color:var(--terracotta);color:white}
+.map-loc-card{display:flex;align-items:center;gap:14px;padding:13px 16px;background:white;border-radius:16px;margin-bottom:8px;cursor:pointer;border:1px solid var(--sand);transition:all 0.2s;text-decoration:none}
+.map-loc-card:hover,.map-loc-card:active{border-color:var(--cobalt);background:var(--cobalt-light);transform:translateY(-1px)}
+.map-loc-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.map-loc-name{font-size:14px;font-weight:600;color:var(--dark);line-height:1.3}
+.map-loc-meta{font-size:11px;color:var(--muted);margin-top:3px}
+.map-loc-day{font-size:11px;color:var(--terracotta);font-weight:500;margin-top:2px}
+.map-loc-arrow{font-size:18px;color:var(--muted);flex-shrink:0;margin-left:auto}
+.map-city-header{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:600;padding:16px 0 8px}
+.map-city-header:first-child{padding-top:8px}
+</style>
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="showScreen('home',this)"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+  <button class="nav-item" onclick="showScreen('itinerary',this)"><span class="nav-icon">📅</span><span class="nav-label">Itinerary</span></button>
+  <button class="nav-item" onclick="showScreen('memories',this)"><span class="nav-icon">📸</span><span class="nav-label">Memories</span></button>
+  <button class="nav-item" onclick="showScreen('bucket',this)"><span class="nav-icon">✅</span><span class="nav-label">Bucket List</span></button>
+  <button class="nav-item" onclick="showScreen('map',this)"><span class="nav-icon">🗺️</span><span class="nav-label">Map</span></button>
+</nav>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-activity">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('modal-activity')">✕</button>
+    <div class="modal-title">Add Activity</div>
+    <input type="text" id="act-name" placeholder="Activity name (e.g. Sunset dinner)">
+    <input type="text" id="act-time" placeholder="Time (e.g. 7:00 PM)">
+    <input type="text" id="act-detail" placeholder="Details or notes">
+    <button class="modal-submit" onclick="submitActivity()">Add to itinerary ✓</button>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-memory">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('modal-memory')">✕</button>
+    <div class="modal-title">Add Memory</div>
+    <input type="text" id="mem-title" placeholder="Memory title (e.g. Sunset at Positano)">
+    <input type="text" id="mem-date" placeholder="Date (e.g. 8 May 2025)">
+    <textarea id="mem-note" placeholder="A note about this moment..."></textarea>
+    <button class="modal-submit" onclick="submitMemory()">Save memory 💛</button>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-notif">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('modal-notif')">✕</button>
+    <div class="modal-title">Add Reminder</div>
+    <input type="text" id="notif-title" placeholder="Reminder title">
+    <input type="text" id="notif-date" placeholder="Date or day (e.g. May 5)">
+    <textarea id="notif-msg" placeholder="Details..."></textarea>
+    <button class="modal-submit" onclick="submitNotif()">Set reminder 🔔</button>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-add-tab">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('modal-add-tab')">✕</button>
+    <div class="modal-title">New memory tab</div>
+    <input type="text" id="new-tab-name" placeholder="Tab name (e.g. Capri, Food, Sunsets)">
+    <button class="modal-submit" onclick="submitNewTab()">Create tab ✓</button>
+  </div>
+</div>
+
+<script>
+// ─── NAVIGATION ───────────────────────────────────────────────
+var attachments = {};
+function showScreen(name, btn) {
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  document.querySelectorAll('.nav-item').forEach(function(n){ n.classList.remove('active'); });
+  var scr = document.getElementById('screen-' + name);
+  if (scr) scr.classList.add('active');
+  if (btn) {
+    btn.classList.add('active');
+  } else {
+    var map = {home:0,itinerary:1,memories:2,bucket:3,notifications:4};
+    if (map[name] !== undefined) {
+      var items = document.querySelectorAll('.nav-item');
+      if (items[map[name]]) items[map[name]].classList.add('active');
+    }
+  }
+  window.scrollTo(0,0);
+}
+
+// ─── HERO IMAGE ────────────────────────────────────────────────
+function setHeroImg(input) {
+  var file = input.files[0]; if (!file) return;
+  var r = new FileReader();
+  r.onload = function(e) {
+    var el = document.getElementById('hero-bg');
+    el.style.background = 'linear-gradient(to bottom,rgba(0,0,0,0.08) 0%,rgba(0,0,0,0.62) 100%),url("' + e.target.result + '") center/cover no-repeat';
+  };
+  r.readAsDataURL(file);
+  input.value = '';
+}
+
+// ─── IMAGE SETTERS ─────────────────────────────────────────────
+function setExpImg(idx, input) {
+  var file = input.files[0]; if (!file) return;
+  var r = new FileReader();
+  r.onload = function(e) {
+    var bg = document.getElementById('exp-bg-' + idx);
+    bg.style.cssText = 'background:url("' + e.target.result + '") center/cover no-repeat;width:100%;height:100%';
+    var em = document.getElementById('exp-emoji-' + idx);
+    if (em) em.style.display = 'none';
+  };
+  r.readAsDataURL(file); input.value = '';
+}
+
+function setPopupImg(divId, input) {
+  var file = input.files[0]; if (!file) return;
+  var r = new FileReader();
+  r.onload = function(e) {
+    var el = document.getElementById(divId);
+    el.style.background = 'url("' + e.target.result + '") center/cover no-repeat';
+    el.innerHTML = '';
+  };
+  r.readAsDataURL(file); input.value = '';
+}
+
+function setDestImg(dest, input) {
+  var file = input.files[0]; if (!file) return;
+  var r = new FileReader();
+  r.onload = function(e) {
+    var el = document.getElementById(dest + '-dest-img');
+    el.style.background = 'url("' + e.target.result + '") center/cover no-repeat';
+    el.style.backgroundSize = 'cover';
+    var em = document.getElementById(dest + '-dest-emoji');
+    if (em) em.style.display = 'none';
+  };
+  r.readAsDataURL(file); input.value = '';
+}
+
+// ─── MEMORY TABS + CAROUSEL ────────────────────────────────────
+var defaultsByTab = {
+  'All':      [{bg:'cs-naples',loc:'Naples',caption:'City of Pizza & Soul',emoji:'🍕'},{bg:'cs-capri',loc:'Capri',caption:'Island Dreams',emoji:'💎'},{bg:'cs-amalfi',loc:'Amalfi',caption:'Lemon Coast Vibes',emoji:'🍋'},{bg:'cs-sorrento',loc:'Sorrento',caption:'Making Pasta Together',emoji:'🍝'},{bg:'cs-positano',loc:'Positano',caption:'Most Beautiful Village',emoji:'🌸'}],
+  'Naples':   [{bg:'cs-naples',loc:'Naples',caption:'City of Pizza & Soul',emoji:'🍕'}],
+  'Capri':    [{bg:'cs-capri',loc:'Capri',caption:'Island Dreams',emoji:'💎'}],
+  'Positano': [{bg:'cs-positano',loc:'Positano',caption:'Most Beautiful Village',emoji:'🌸'}]
+};
+var tabs = Object.keys(defaultsByTab);
+var tabPhotos = {};
+tabs.forEach(function(t){ tabPhotos[t] = defaultsByTab[t].slice(); });
+var activeTab = 'All';
+var currentSlide = 0;
+
+function getPhotos(){ return tabPhotos[activeTab]; }
+
+function buildTabBar() {
+  var bar = document.getElementById('memory-tab-bar');
+  bar.innerHTML = '';
+  tabs.forEach(function(t) {
+    var btn = document.createElement('button');
+    btn.textContent = t;
+    btn.style.cssText = 'flex-shrink:0;border:none;background:none;cursor:pointer;padding:8px 16px;font-size:13px;font-weight:' + (t===activeTab?'600':'400') + ';color:' + (t===activeTab?'var(--terracotta)':'var(--muted)') + ';border-bottom:' + (t===activeTab?'2px solid var(--terracotta)':'2px solid transparent') + ';transition:all 0.2s;white-space:nowrap';
+    btn.onclick = function(){ activeTab = t; currentSlide = 0; buildTabBar(); buildCarousel(); };
+    bar.appendChild(btn);
+  });
+}
+
+function buildCarousel() {
+  var photos = getPhotos();
+  var track = document.getElementById('carousel-track');
+  var dots = document.getElementById('carousel-dots');
+  track.innerHTML = dots.innerHTML = '';
+  if (!photos.length) {
+    track.innerHTML = '<div class="carousel-slide" style="display:flex;align-items:center;justify-content:center;background:var(--sand);border-radius:20px"><div style="text-align:center;color:var(--muted);font-size:14px">📷<br>No photos yet</div></div>';
+    return;
+  }
+  photos.forEach(function(p, i) {
+    var slide = document.createElement('div');
+    slide.className = 'carousel-slide';
+    if (p.url) {
+      slide.innerHTML = '<div style="position:absolute;inset:0;background:url(\''+p.url+'\') center/cover no-repeat"></div><div class="cs-overlay"><div class="cs-top"><div class="cs-initials">N&H</div><span>❤️</span></div><div><div class="cs-location">📍 '+p.loc+'</div><div class="cs-caption">'+p.caption+'</div></div></div>';
+    } else {
+      slide.innerHTML = '<div class="cs-bg '+p.bg+'"></div><span class="cs-deco" style="top:18px;right:55px">'+p.emoji+'</span><div class="cs-overlay"><div class="cs-top"><div class="cs-initials">N&H</div><span>🤍</span></div><div><div class="cs-location">📍 '+p.loc+'</div><div class="cs-caption">'+p.caption+'</div></div></div>';
+    }
+    track.appendChild(slide);
+    var dot = document.createElement('div');
+    dot.className = 'c-dot' + (i===currentSlide?' active':'');
+    dot.onclick = function(){ goToSlide(i); };
+    dots.appendChild(dot);
+  });
+  goToSlide(Math.min(currentSlide, photos.length-1));
+}
+
+function goToSlide(n) {
+  currentSlide = n;
+  document.getElementById('carousel-track').style.transform = 'translateX(-' + n*100 + '%)';
+  document.querySelectorAll('.c-dot').forEach(function(d,i){ d.classList.toggle('active', i===n); });
+}
+function moveCarousel(dir) {
+  var l = getPhotos().length; if (!l) return;
+  goToSlide((currentSlide + dir + l) % l);
+}
+function handlePhotoUpload(e) {
+  Array.from(e.target.files).forEach(function(file) {
+    var r = new FileReader();
+    r.onload = function(ev) {
+      var ns = {url:ev.target.result, loc:activeTab==='All'?'Italy':activeTab, caption:activeTab==='All'?'Our memory ❤️':activeTab+' memory ❤️'};
+      var photos = getPhotos();
+      var idx = photos.findIndex(function(p){ return !p.url; });
+      if (idx !== -1) photos[idx] = ns; else photos.push(ns);
+      if (activeTab !== 'All') tabPhotos['All'].push(Object.assign({},ns));
+      buildCarousel();
+    };
+    r.readAsDataURL(file);
+  });
+  e.target.value = '';
+}
+function removeCurrentPhoto() {
+  var photos = getPhotos();
+  if (photos[currentSlide] && photos[currentSlide].url) {
+    photos.splice(currentSlide, 1);
+    buildCarousel();
+  }
+}
+function openAddTab(){ document.getElementById('modal-add-tab').classList.add('open'); setTimeout(function(){ document.getElementById('new-tab-name').focus(); },100); }
+function submitNewTab() {
+  var name = document.getElementById('new-tab-name').value.trim();
+  if (!name || tabs.indexOf(name) !== -1) return;
+  tabs.push(name);
+  tabPhotos[name] = [];
+  document.getElementById('new-tab-name').value = '';
+  closeModal('modal-add-tab');
+  activeTab = name;
+  currentSlide = 0;
+  buildTabBar();
+  buildCarousel();
+}
+setInterval(function(){ moveCarousel(1); }, 5000);
+var ct = document.getElementById('carousel-track');
+var tsX = 0;
+ct.addEventListener('touchstart', function(e){ tsX = e.touches[0].clientX; }, {passive:true});
+ct.addEventListener('touchend', function(e){ if (Math.abs(tsX-e.changedTouches[0].clientX)>40) moveCarousel(tsX>e.changedTouches[0].clientX?1:-1); }, {passive:true});
+buildTabBar();
+buildCarousel();
+
+// ─── ITINERARY DATA ────────────────────────────────────────────
+var itinData = {
+  naples: [
+    {day:1,date:'Thu 1 May',title:'Arrival in Naples',sub:'Settle in, explore & chill',items:[
+      {time:'2:45pm',tag:'Travel', type:'card',dot:'red',  name:'Land at Naples Airport',       detail:'Flight arrives 2:45pm local time',pills:['✈️ Arrival']},
+      {time:'PM',    tag:'Stay',   type:'card',dot:'blue', name:'Check in — Hotel Poerio 25',   detail:'25 Via Carlo Poerio, Chiaia · Freshen up & relax',pills:['🏨 Hotel']},
+      {time:'Eve',   tag:'Explore',type:'card',dot:'',     name:'Wander Chiaia neighbourhood',  detail:'Explore the local streets — just vibes',pills:[]},
+      {time:'8pm',   tag:'Dinner', type:'card',dot:'green',name:'Isso Osteria',                 detail:'Local Neapolitan cuisine · First dinner in Italy!',pills:['🍽️ Dinner','⭐ Local fave']},
+      {time:'Night', tag:'Drinks', type:'card',dot:'',     name:'Archeobar Negroneria',         detail:"Via Carlo Poerio 13 · Naples' home of the Negroni 🍊",pills:['🍹 Bar']},
+      {time:'Late',  tag:'Drinks', type:'card',dot:'',     name:"L'Antiquario",                 detail:"World's 50 Best Bars · Prohibition-era speakeasy ✨",pills:['🥂 Cocktails','Top 50']}
+    ]},
+    {day:2,date:'Fri 2 May',title:'Naples City Day',sub:'Culture, history & nightlife',items:[
+      {time:'AM',   tag:'Explore',type:'card',dot:'',     name:'Via Toledo & Spanish Quarter', detail:"Grand boulevard + narrow alleyways, Vespa chaos — the real Naples",pills:['🛍️ Shopping']},
+      {time:'Noon', tag:'Culture',type:'card',dot:'blue', name:'Galleria Umberto I',           detail:'19th century glass-roofed arcade — stunning architecture',pills:['🏛️ Landmark']},
+      {time:'PM',   tag:'Culture',type:'card',dot:'',     name:'Piazza del Plebiscito',        detail:"Naples' grandest square · Royal Palace & church",pills:['👑 Iconic']},
+      {time:'Eve',  tag:'Walk',   type:'card',dot:'green',name:"Castel dell'Ovo & Lungomare",  detail:'Seafront promenade at golden hour · beautiful bay views',pills:['🏰 Sunset']},
+      {time:'Night',tag:'Drinks', type:'card',dot:'',     name:'Bar crawl — Cammarota → Kestè → Barril',detail:'Aperol bar → cocktails + live music → seafront craft bar 🌊',pills:['🍹 Bar crawl']}
+    ]},
+    {day:3,date:'Sat 3 May',title:'Hidden Naples',sub:'Local haunts & your choice',items:[
+      {time:'AM',   tag:'Lunch',  type:'card',dot:'green',name:'Trattoria da Nennella',        detail:'Legendary local trattoria · chaotic, fun & ridiculously cheap. Go early!',pills:['🍝 Lunch','💰 Budget gem']},
+      {time:'AM',   tag:'Culture',type:'card',dot:'',     name:'Church hopping — Centro Storico',detail:'Gesù Nuovo & Santa Chiara are unmissable',pills:['⛪ Culture']},
+      {time:'PM',   tag:'Choice', type:'card',dot:'blue', name:'Choose your afternoon!',       detail:'Option A: Pompeii 🏛️ (45 min by Circumvesuviana) · Option B: Piazza Bellini spritz 🍹',pills:['🔀 Your choice']},
+      {time:'Night',tag:'Drinks', type:'card',dot:'',     name:'Superfly → Libreria Berisio',  detail:'Jazz bar + 90s vibes → 1956 bookshop turned cocktail bar 🍸',pills:['🎶 Live music']}
+    ]},
+    {day:4,date:'Sun 4 May',title:'Naples → Sorrento',sub:'Check out & ferry day',items:[
+      {time:'11:00',tag:'Hotel',  type:'card',dot:'blue', name:'Check out — Hotel Poerio 25',  detail:'Last morning in Naples!',pills:['🏨 Check out']},
+      {time:'12:30',tag:'Travel', type:'card',dot:'',     name:'Head to Molo Beverello port',  detail:'Arrive at least 30 mins before departure',pills:[]},
+      {time:'13:00',tag:'Ferry',  type:'bp',  color:'cobalt',airline:'⚓ ALILAURO · GENERAL',route:'Beverello (Napoli) → Sorrento',dep:'13:00',arr:'13:45',dur:'45 min',date:'Mon 4 May',bpId:'bp1',
+        tickets:[{name:'NIHAR CHAWALLA',num:'A8940406',ref:'50008TVTZJ',deck:'Deck 1 · Adult',paid:'€26.00'},{name:'HETVI GANDHI',num:'A8940407',ref:'50008TVTZJ',deck:'Deck 1 · Adult',paid:'€19.00'}],
+        note:'⚠️ Present ticket at boarding · Arrive 30 mins before\n📞 +39 0814972238 · WhatsApp: +39 3351278104'},
+      {time:'13:45',tag:'Arrival',type:'card',dot:'green',name:'Arrive in Sorrento! 🌊',       detail:'Welcome to the Amalfi Coast base ✨',pills:['🎉 New city']}
+    ]}
+  ],
+  sorrento: [
+    {day:4,date:'Sun 4 May',title:'Arrive in Sorrento',sub:'First evening on the coast',items:[
+      {time:'13:45',tag:'Hotel',  type:'card',dot:'blue', name:'Check in — The Reef Sorrento', detail:'Freshen up & take it easy after the ferry',pills:['🏨 Hotel']},
+      {time:'PM',   tag:'Explore',type:'card',dot:'green',name:'Villa Comunale',               detail:"Sorrento's clifftop garden · stunning Bay of Naples & Vesuvius views",pills:['🌿 Views']},
+      {time:'8pm',  tag:'Dinner', type:'card',dot:'green',name:'Foreigners Club',              detail:'Via Luigi De Maio 35 · Iconic cliffside restaurant · Book ahead!',pills:['🍽️ Dinner','📞 Reserve']},
+      {time:'Night',tag:'Drinks', type:'card',dot:'',     name:'Fauno Bar → Filou Club',       detail:'Piazza Tasso terrace → historic alley live music till sunrise 🎶',pills:['🍹 Aperitivo','🎵 Live music']}
+    ]},
+    {day:5,date:'Mon 5 May',title:'Capri Day Trip 🚢',sub:'Island paradise',items:[
+      {time:'09:25',tag:'Ferry',  type:'bp',  color:'cobalt',airline:'⚓ ALILAURO GRUSON',route:'Sorrento → Capri',dep:'09:55',arr:'10:12',dur:'17 min',date:'Tue 5 May',bpId:'bp2',
+        tickets:[{name:'NIHAR CHAWALLA',num:'R1395311',ref:'50008TSZJS',deck:'Deck 1 · Adult',paid:'€27.00'},{name:'HETVI GANDHI',num:'R1395312',ref:'50008TSZJS',deck:'Deck 1 · Adult',paid:'€27.00'}],
+        note:'⚠️ Be at port by 09:25 · Present ticket at boarding'},
+      {time:'11:00',tag:'Booking',type:'booking',op:'CAPRI BOAT SERVICE',title:'Luxury Capri Boat Tour',sub:'Fratelli Aprea Gozzo · 2 hours',pills:['📅 Tue 5 May','⏰ 11:00','👥 2 guests','💶 €229'],bkId:'boat',
+        details:{ref:'RHA4SFGXW',meet:'Molo 20 Caffè, Marina Grande',contact:'Danilo · +39 338 4803012'},
+        includes:['🥂 Spumante','🍓 Fruit','🏊 Swimming','🤿 Snorkelling','🍋 Limoncello','🏖️ Towels','💧 Drinks'],
+        note:'⚠️ Blue Grotto entry not included · Free cancellation by 4 May 11:00'},
+      {time:'~1pm', tag:'Lunch',  type:'card',dot:'green',name:'Al Grottino',                  detail:'Via Longano 27 · 80yr family gem · pasta Cocotte with lobster 🦞 · Book: +39 081 837 0584',pills:['🍝 Lunch','💎 Hidden gem']},
+      {time:'PM',   tag:'Explore',type:'card',dot:'',     name:'Gardens of Augustus + Capri town',detail:'Cliffside views over Faraglioni · boutiques & gelato',pills:['🌿 Gardens','🛍️ Shopping']},
+      {time:'19:00',tag:'Ferry',  type:'bp',  color:'green',airline:'⚓ ALILAURO GRUSON',route:'Capri → Sorrento',dep:'19:00',arr:'19:20',dur:'20 min',date:'Tue 5 May',bpId:'bp3',
+        tickets:[{name:'NIHAR CHAWALLA',num:'R1395313',ref:'50008TSZJS',deck:'Deck 1 · Adult',paid:'€22.00'},{name:'HETVI GANDHI',num:'R1395314',ref:'50008TSZJS',deck:'Deck 1 · Adult',paid:'€22.00'}],
+        note:'⚠️ Be at port by 18:30 · Present ticket at boarding'},
+      {time:'9:30pm',tag:'Dinner',type:'card',dot:'green',name:'Dinner — La Pergola',          detail:'Reservation 9:30pm · perfect end to an incredible Capri day 🌙',pills:['🍽️ Dinner','📞 Reserve']}
+    ]},
+    {day:6,date:'Tue 6 May',title:'Amalfi Town 🍋',sub:'Bus day trip',items:[
+      {time:'8:30', tag:'Travel', type:'card',dot:'',     name:'Bus Sorrento → Amalfi',        detail:'SITA from Piazza Tasso · ~1.5hrs · sit right side for coast views',pills:['🚌 Bus']},
+      {time:'~10am',tag:'Coffee', type:'card',dot:'',     name:'Caffè Duomo',                  detail:'Best seat in town · cathedral view espresso ☀️',pills:['☕ Coffee']},
+      {time:'10:30',tag:'Culture',type:'card',dot:'blue', name:'Amalfi Cathedral',             detail:'Arab-Norman architecture · crypt of St Andrew is stunning',pills:['⛪ Culture']},
+      {time:'1pm',  tag:'Lunch',  type:'card',dot:'green',name:'Taverna Buonvicino',           detail:'Romantic courtyard · lobster linguine 🦞 · Book: +39 089 875794',pills:['🍝 Lunch','📞 Reserve']},
+      {time:'3pm',  tag:'Beach',  type:'card',dot:'',     name:'Marina Grande beach',          detail:'Pebble beach · dip in the Tyrrhenian 🌊',pills:['🏖️ Swim']},
+      {time:'4:30', tag:'Drinks', type:'card',dot:'',     name:'Aperitivo — Caffè Duomo',      detail:'Golden hour Limoncello Spritz · cathedral at dusk 🍊',pills:['🍹 Aperitivo']},
+      {time:'5:30', tag:'Travel', type:'card',dot:'',     name:'Bus back to Sorrento',         detail:'SITA from Piazza Flavio Gioia · magical evening light',pills:['🚌 Bus']},
+      {time:'9pm',  tag:'Dinner', type:'card',dot:'green',name:'Tavern Allegra',               detail:'Reservation 9pm · perfect end to a perfect Amalfi day 🌙',pills:['🍽️ Dinner']}
+    ]},
+    {day:7,date:'Wed 7 May',title:'Cooking Class Day 👨‍🍳',sub:'Pasta, pizza & Michelin dinner',items:[
+      {time:'9am',  tag:'Breakfast',type:'card',dot:'',   name:'Gentile Caffè',                detail:'Proper Italian cornetto & cappuccino 🥐',pills:['☕ Breakfast']},
+      {time:'11:30',tag:'Booking', type:'booking',op:'SORRENTO COOKING CLASS',title:'Private Italian Cooking Experience',sub:'Pasta, pizza & traditional recipes',pills:['📅 Wed 7 May','⏰ 11:30','👥 2 guests'],bkId:'cook',
+        details:{ref:'Meet at 11:25 sharp!',meet:'Via Fuorimura 16 · 1st floor Parking Vallone dei Mulini, next to handrail RIGHT side — NOT at parking entrance!',contact:'Grey van or yellow Fiat Panda · Chef in straw hat 👒'},
+        includes:[],note:''},
+      {time:'~2pm', tag:'Eat',     type:'card',dot:'green',name:'Eat what you made!',          detail:'Sit down and enjoy your cooking with wine 🥂',pills:['🍷 Wine']},
+      {time:'6pm',  tag:'Views',   type:'card',dot:'',    name:'Golden hour — Villa Comunale', detail:'Vesuvius & Bay of Naples at sunset · best photo spot 🌋',pills:['📸 Photos']},
+      {time:'6:30', tag:'Drinks',  type:'card',dot:'',    name:"Sunset aperitivo — Bagni Sant'Anna",detail:'Wooden pier over the sea · most romantic spot in Sorrento 🌊',pills:['🍹 Pier bar']},
+      {time:'9:30pm',tag:'Dinner', type:'card',dot:'green',name:'Il Buco ⭐ Michelin',         detail:'14th century wine cellar · one Michelin star · dress up!',pills:['🍽️ Dinner','⭐ Michelin','📞 Reserve']}
+    ]},
+    {day:8,date:'Thu 8 May',title:'Positano 🌸',sub:'Full slow day on the coast',items:[
+      {time:'09:10',tag:'Ferry',  type:'bp',  color:'cobalt',airline:'⚓ NLG · NAVIGAZIONE LIBERA DEL GOLFO',route:'Sorrento → Positano',dep:'09:30',arr:'~10:00',dur:'~30 min',date:'Fri 8 May',bpId:'bp4',
+        tickets:[{name:'CHAWALLA NIHAR + 1',num:'0001790999',ref:'0001790999 · Ship: PICASSO',deck:'Control: 9D80',paid:'€43.00 total'}],
+        note:'⚠️ Collect boarding card at NLG ticket office — be there by 09:10!'},
+      {time:'AM',   tag:'Explore',type:'card',dot:'',     name:'Streets, views & boutiques',   detail:'Via dei Mulini · iconic views · handmade sandals to order 👡',pills:['📸 Photos','🛍️ Shopping']},
+      {time:'12:30',tag:'Lunch',  type:'card',dot:'green',name:'Lo Guarracino',                detail:"Via Positanesi d'America 12 · cliffside terrace · Pizza al Limone 🍕",pills:['🍋 Lunch','🌊 Sea views']},
+      {time:'2:30', tag:'Beach',  type:'card',dot:'',     name:'Fornillo Beach',               detail:'Quieter & more local · sunbeds & umbrellas 🌊',pills:['🏖️ Beach']},
+      {time:'5pm',  tag:'Drinks', type:'card',dot:'',     name:"Sunset drinks — Franco's Bar", detail:'Via Cristoforo Colombo 30 · cliffside · arrive early! 🌅',pills:['🍹 Sunset bar']},
+      {time:'Eve',  tag:'Travel', type:'card',dot:'',     name:'Return to Sorrento — no rush 😌',detail:'Regular ferries & buses back all evening',pills:[]}
+    ]},
+    {day:9,date:'Fri 9 May',title:'Free Day',sub:'Your day to plan!',items:[
+      {time:'All day',tag:'Free', type:'card',dot:'green',name:'Your day, your way 💛',        detail:'Beach? Spa? More shopping? Another day trip? You decide!',pills:['🔀 Flexible']}
+    ]},
+    {day:10,date:'Sat 10 May',title:'Last Day & Departure',sub:'Arrivederci Italia 💔',items:[
+      {time:'AM',tag:'Breakfast',type:'card',dot:'',      name:'Final Italian breakfast',       detail:'Cornetto & cappuccino · savour every last sip',pills:['☕ Last breakfast']},
+      {time:'PM',tag:'Travel',   type:'card',dot:'blue',  name:'Depart for home ✈️',            detail:'Until next time, Italia...',pills:['✈️ Departure']}
+    ]}
+  ]
+};
+
+// ─── ITINERARY RENDER ──────────────────────────────────────────
+var activeCity = 'naples';
+var activeDayIdx = 0;
+
+function switchCity(city, btn) {
+  activeCity = city;
+  activeDayIdx = 0;
+  document.querySelectorAll('.city-tab').forEach(function(t){ t.classList.remove('active'); });
+  btn.classList.add('active');
+  buildDayStrip();
+  buildTimeline();
+}
+
+function buildDayStrip() {
+  var days = itinData[activeCity];
+  var strip = document.getElementById('day-strip');
+  strip.innerHTML = '';
+  days.forEach(function(d, i) {
+    var pill = document.createElement('div');
+    pill.className = 'day-pill' + (i===activeDayIdx?' active':'');
+    pill.innerHTML = '<span class="dp-num">'+d.day+'</span><span class="dp-day">May</span>';
+    pill.onclick = (function(idx){ return function(){ activeDayIdx=idx; buildDayStrip(); buildTimeline(); }; })(i);
+    strip.appendChild(pill);
+  });
+}
+
+function buildTimeline() {
+  var day = itinData[activeCity][activeDayIdx];
+  var container = document.getElementById('timeline-content');
+  container.innerHTML = '<div class="tl-day-header">'+day.title+'</div><div class="tl-day-sub">'+day.date+' · '+day.sub+'</div>';
+
+  day.items.forEach(function(item, idx) {
+    var isLast = idx === day.items.length - 1;
+    var row = document.createElement('div');
+    row.className = 'tl-item';
+
+    var dotClass = item.dot==='blue'?'blue':item.dot==='green'?'green':'';
+    var leftHTML = '<div class="tl-left"><div class="tl-time">'+item.time+'</div><div class="tl-dot '+dotClass+'"></div>'+(isLast?'':'<div class="tl-line"></div>')+'</div>';
+    row.innerHTML = leftHTML;
+
+    var right = document.createElement('div');
+    right.style.flex = '1';
+
+    if (item.type === 'bp') {
+      var bpClass = item.color==='green'?'green':'';
+      var ticketsHTML = item.tickets.map(function(t){
+        return '<div class="tl-bp-ticket"><div class="tl-bp-ticket-header"><span class="tl-bp-pax">👤 '+t.name+'</span><span class="tl-bp-num">'+t.num+'</span></div><div class="tl-bp-trow"><div class="tl-bp-tinfo"><span class="tl-bp-tlabel">Ref</span><span class="tl-bp-tval">'+t.ref+'</span></div><div class="tl-bp-tinfo"><span class="tl-bp-tlabel">Class</span><span class="tl-bp-tval">'+t.deck+'</span></div><div class="tl-bp-tinfo"><span class="tl-bp-tlabel">Paid</span><span class="tl-bp-tval">'+t.paid+'</span></div></div></div>';
+      }).join('<div style="height:6px"></div>');
+      right.innerHTML = '<div class="tl-bp '+bpClass+'" onclick="toggleTLBP(\''+item.bpId+'\',event)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="tl-bp-airline">'+item.airline+'</div><div class="tl-bp-route">'+item.route+'</div></div><div class="tl-bp-expand" id="'+item.bpId+'-lbl">Tickets ▾</div></div><div class="tl-bp-row"><div class="tl-bp-info"><div class="tl-bp-label">Departs</div><div class="tl-bp-val">'+item.dep+'</div></div><div class="tl-bp-divider">— 🚢 —</div><div class="tl-bp-info"><div class="tl-bp-label">Arrives</div><div class="tl-bp-val">'+item.arr+'</div></div><div class="tl-bp-info"><div class="tl-bp-label">Duration</div><div class="tl-bp-val">'+item.dur+'</div></div><div class="tl-bp-info"><div class="tl-bp-label">Date</div><div class="tl-bp-val">'+item.date+'</div></div></div><div class="tl-bp-tickets" id="'+item.bpId+'-tickets">'+ticketsHTML+'<div class="tl-bp-note">'+item.note.replace(/\n/g,'<br>')+'</div></div></div>';
+
+    } else if (item.type === 'booking') {
+      var incHTML = item.includes.length ? '<div style="margin-top:10px"><div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:600;margin-bottom:6px">Included</div><div class="tl-bk-incs">'+item.includes.map(function(inc){ return '<span class="tl-bk-inc">'+inc+'</span>'; }).join('')+'</div></div>' : '';
+      var noteHTML = item.note ? '<div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5">'+item.note+'</div>' : '';
+      var detHTML = '';
+      if (item.details.ref)     detHTML += '<div><span class="tl-bk-dlabel">Ref</span><span class="tl-bk-dval">'+item.details.ref+'</span></div>';
+      if (item.details.meet)    detHTML += '<div><span class="tl-bk-dlabel">Meeting point</span><span class="tl-bk-dval">'+item.details.meet+'</span></div>';
+      if (item.details.contact) detHTML += '<div><span class="tl-bk-dlabel">Contact</span><span class="tl-bk-dval">'+item.details.contact+'</span></div>';
+      right.innerHTML = '<div class="tl-booking" onclick="toggleTLBK(\''+item.bkId+'\',event)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="tl-bk-op">'+item.op+'</div><div class="tl-bk-title">'+item.title+'</div><div class="tl-bk-sub">'+item.sub+'</div></div><div class="tl-bp-expand" id="'+item.bkId+'-lbl" style="background:rgba(196,86,58,0.12);color:var(--terracotta)">Details ▾</div></div><div class="tl-bk-pills">'+item.pills.map(function(p){ return '<span class="tl-bk-pill">'+p+'</span>'; }).join('')+'</div><div class="tl-bk-details" id="'+item.bkId+'-details"><div class="tl-bk-grid">'+detHTML+'</div>'+incHTML+noteHTML+'</div></div>';
+
+    } else {
+      var pillsHTML = item.pills.length ? '<div class="tl-card-pills">'+item.pills.map(function(p){ return '<span class="tl-pill">'+p+'</span>'; }).join('')+'</div>' : '';
+      right.innerHTML = '<div class="tl-card"><div class="tl-card-body"><div class="tl-card-tag">'+item.tag+'</div><div class="tl-card-name">'+item.name+'</div>'+(item.detail?'<div class="tl-card-detail">'+item.detail+'</div>':'')+pillsHTML+'</div></div>';
+    }
+
+    row.appendChild(right);
+    container.appendChild(row);
+  });
+
+  var addBtn = document.createElement('button');
+  addBtn.className = 'add-activity-btn';
+  addBtn.textContent = '+ Add activity';
+  addBtn.onclick = function(e){ openAddActivity(e); };
+  container.appendChild(addBtn);
+
+  // ATTACHMENTS BLOCK
+  var key = attachKey();
+  var attachDiv = document.createElement('div');
+  attachDiv.className = 'tl-attachments';
+  attachDiv.id = 'attach-container-' + key;
+  container.appendChild(attachDiv);
+  renderAttachments();
+}
+
+function toggleTLBP(id, e) {
+  e.stopPropagation();
+  var el = document.getElementById(id+'-tickets');
+  var lbl = document.getElementById(id+'-lbl');
+  var open = el.style.display === 'block';
+  el.style.display = open ? 'none' : 'block';
+  lbl.textContent = open ? 'Tickets ▾' : 'Tickets ▴';
+}
+function toggleTLBK(id, e) {
+  e.stopPropagation();
+  var el = document.getElementById(id+'-details');
+  var lbl = document.getElementById(id+'-lbl');
+  var open = el.style.display === 'block';
+  el.style.display = open ? 'none' : 'block';
+  lbl.textContent = open ? 'Details ▾' : 'Details ▴';
+}
+
+buildDayStrip();
+buildTimeline();
+
+// ─── ATTACHMENTS ───────────────────────────────────────────────
+// keyed by "city-dayIdx" e.g. "naples-0"
+
+function attachKey() { return activeCity + '-' + activeDayIdx; }
+
+function getAttachments() {
+  var k = attachKey();
+  if (!attachments[k]) attachments[k] = [];
+  return attachments[k];
+}
+
+function getFileIcon(type, name) {
+  if (type && type.indexOf('pdf') !== -1) return '📄';
+  if (type && type.indexOf('image') !== -1) return '🖼️';
+  if (name && name.match(/\.(doc|docx)$/i)) return '📝';
+  if (name && name.match(/\.(xls|xlsx)$/i)) return '📊';
+  return '📎';
+}
+
+function formatFileSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024*1024) return Math.round(bytes/1024) + ' KB';
+  return (bytes/(1024*1024)).toFixed(1) + ' MB';
+}
+
+function handleAttachUpload(input) {
+  var files = Array.from(input.files);
+  var list = getAttachments();
+  var remaining = files;
+
+  function processNext() {
+    if (!remaining.length) { renderAttachments(); return; }
+    var file = remaining.shift();
+    var r = new FileReader();
+    r.onload = function(e) {
+      list.push({ name:file.name, size:file.size, type:file.type, data:e.target.result });
+      processNext();
+    };
+    r.readAsDataURL(file);
+  }
+  processNext();
+  input.value = '';
+}
+
+function deleteAttachment(idx) {
+  var list = getAttachments();
+  list.splice(idx, 1);
+  renderAttachments();
+}
+
+function openAttachment(idx) {
+  var item = getAttachments()[idx];
+  if (!item) return;
+  var win = window.open();
+  if (item.type && item.type.indexOf('image') !== -1) {
+    win.document.write('<img src="'+item.data+'" style="max-width:100%;display:block;margin:auto">');
+  } else {
+    win.document.write('<iframe src="'+item.data+'" style="width:100%;height:100vh;border:none"></iframe>');
+  }
+}
+
+function toggleAttachList(key) {
+  var list = document.getElementById('attach-list-'+key);
+  var chevron = document.getElementById('attach-chev-'+key);
+  if (!list) return;
+  var open = list.style.display !== 'none';
+  list.style.display = open ? 'none' : 'block';
+  if (chevron) chevron.textContent = open ? '▾' : '▴';
+}
+
+function renderAttachments() {
+  var key = attachKey();
+  var list = getAttachments();
+  var container = document.getElementById('attach-container-'+key);
+  if (!container) return;
+
+  var countText = list.length ? list.length + ' file' + (list.length>1?'s':'') : 'No files yet';
+  var itemsHTML = list.map(function(f, i) {
+    return '<div class="tl-attach-item" onclick="openAttachment('+i+')">'
+      + '<span class="tl-attach-icon">'+getFileIcon(f.type, f.name)+'</span>'
+      + '<div class="tl-attach-info"><div class="tl-attach-name">'+f.name+'</div><div class="tl-attach-meta">'+formatFileSize(f.size)+'</div></div>'
+      + '<button class="tl-attach-del" onclick="event.stopPropagation();deleteAttachment('+i+')" title="Remove">✕</button>'
+      + '</div>';
+  }).join('');
+
+  container.innerHTML = ''
+    + '<div class="tl-attach-bar" onclick="toggleAttachList(\''+key+'\')">'
+    +   '<div class="tl-attach-bar-left"><span style="font-size:18px">📎</span> Attachments</div>'
+    +   '<div style="display:flex;align-items:center;gap:8px"><span class="tl-attach-bar-count">'+countText+'</span><span id="attach-chev-'+key+'">▾</span></div>'
+    + '</div>'
+    + '<div id="attach-list-'+key+'" style="display:none">'
+    +   '<div class="tl-attach-list">'+itemsHTML+'</div>'
+    +   '<label class="tl-attach-add"><input type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" multiple style="display:none" onchange="handleAttachUpload(this)">📎 &nbsp;Add file (ticket, PDF, photo...)</label>'
+    + '</div>';
+}
+
+// ─── MAP ───────────────────────────────────────────────────────
+var mapInstance = null;
+var mapMarkers = [];
+var activeFilter = 'all';
+
+var mapLocations = [
+  // NAPLES
+  {name:"Naples Airport (NAP)",         city:"Naples",    day:"1 May",  cat:"ferry",      emoji:"✈️", color:"#1B4F8A", lat:40.8860, lng:14.2908},
+  {name:"Hotel Poerio 25",              city:"Naples",    day:"1–4 May",cat:"hotel",      emoji:"🏨", color:"#C4563A", lat:40.8340, lng:14.2430},
+  {name:"Isso Osteria",                 city:"Naples",    day:"1 May",  cat:"food",       emoji:"🍽️", color:"#6B8F71", lat:40.8338, lng:14.2425},
+  {name:"Archeobar Negroneria",         city:"Naples",    day:"1 May",  cat:"bar",        emoji:"🍹", color:"#F2C94C", lat:40.8342, lng:14.2428},
+  {name:"L'Antiquario",                 city:"Naples",    day:"1 May",  cat:"bar",        emoji:"🥂", color:"#F2C94C", lat:40.8335, lng:14.2418},
+  {name:"Via Toledo",                   city:"Naples",    day:"2 May",  cat:"culture",    emoji:"🛍️", color:"#8B4513", lat:40.8394, lng:14.2491},
+  {name:"Spanish Quarter",              city:"Naples",    day:"2 May",  cat:"culture",    emoji:"🏘️", color:"#8B4513", lat:40.8380, lng:14.2470},
+  {name:"Galleria Umberto I",           city:"Naples",    day:"2 May",  cat:"culture",    emoji:"🏛️", color:"#8B4513", lat:40.8372, lng:14.2495},
+  {name:"Piazza del Plebiscito",        city:"Naples",    day:"2 May",  cat:"culture",    emoji:"👑", color:"#8B4513", lat:40.8358, lng:14.2487},
+  {name:"Castel dell'Ovo",              city:"Naples",    day:"2 May",  cat:"culture",    emoji:"🏰", color:"#8B4513", lat:40.8290, lng:14.2473},
+  {name:"Cammarota Spritz",             city:"Naples",    day:"2 May",  cat:"bar",        emoji:"🍊", color:"#F2C94C", lat:40.8376, lng:14.2465},
+  {name:"Trattoria da Nennella",        city:"Naples",    day:"3 May",  cat:"food",       emoji:"🍝", color:"#6B8F71", lat:40.8378, lng:14.2462},
+  {name:"Gesù Nuovo & Santa Chiara",   city:"Naples",    day:"3 May",  cat:"culture",    emoji:"⛪", color:"#8B4513", lat:40.8483, lng:14.2530},
+  {name:"Superfly Soulbar",            city:"Naples",    day:"3 May",  cat:"bar",        emoji:"🎶", color:"#F2C94C", lat:40.8495, lng:14.2558},
+  {name:"Libreria Berisio",            city:"Naples",    day:"3 May",  cat:"bar",        emoji:"📚", color:"#F2C94C", lat:40.8502, lng:14.2562},
+  {name:"Molo Beverello (Ferry Port)", city:"Naples",    day:"4 May",  cat:"ferry",      emoji:"⛴️", color:"#1B4F8A", lat:40.8388, lng:14.2583},
+  // SORRENTO
+  {name:"The Reef Sorrento (Hotel)",   city:"Sorrento",  day:"4–10 May",cat:"hotel",     emoji:"🏨", color:"#C4563A", lat:40.6263, lng:14.3757},
+  {name:"Villa Comunale",              city:"Sorrento",  day:"4 May",  cat:"culture",    emoji:"🌿", color:"#6B8F71", lat:40.6268, lng:14.3745},
+  {name:"Foreigners Club",             city:"Sorrento",  day:"4 May",  cat:"food",       emoji:"🍽️", color:"#6B8F71", lat:40.6260, lng:14.3748},
+  {name:"Fauno Bar",                   city:"Sorrento",  day:"4 May",  cat:"bar",        emoji:"🍹", color:"#F2C94C", lat:40.6265, lng:14.3762},
+  {name:"Filou Club",                  city:"Sorrento",  day:"4 May",  cat:"bar",        emoji:"🎵", color:"#F2C94C", lat:40.6258, lng:14.3755},
+  {name:"Sorrento Ferry Port",         city:"Sorrento",  day:"5 May",  cat:"ferry",      emoji:"⛴️", color:"#1B4F8A", lat:40.6248, lng:14.3771},
+  {name:"Gentile Caffè",               city:"Sorrento",  day:"7 May",  cat:"food",       emoji:"☕", color:"#6B8F71", lat:40.6261, lng:14.3760},
+  {name:"Cooking Class — Vallone dei Mulini",city:"Sorrento",day:"7 May",cat:"experience",emoji:"👨‍🍳",color:"#0F6E56",lat:40.6255, lng:14.3742},
+  {name:"Bagni Sant'Anna",             city:"Sorrento",  day:"7 May",  cat:"bar",        emoji:"🌊", color:"#F2C94C", lat:40.6238, lng:14.3730},
+  {name:"Il Buco (Michelin ⭐)",        city:"Sorrento",  day:"7 May",  cat:"food",       emoji:"🍽️", color:"#6B8F71", lat:40.6264, lng:14.3752},
+  {name:"Tavern Allegra",              city:"Sorrento",  day:"6 May",  cat:"food",       emoji:"🍽️", color:"#6B8F71", lat:40.6262, lng:14.3758},
+  {name:"La Pergola",                  city:"Sorrento",  day:"5 May",  cat:"food",       emoji:"🍽️", color:"#6B8F71", lat:40.6259, lng:14.3750},
+  // CAPRI
+  {name:"Marina Grande, Capri",        city:"Capri",     day:"5 May",  cat:"ferry",      emoji:"⛴️", color:"#1B4F8A", lat:40.5530, lng:14.2419},
+  {name:"Molo 20 Caffè (Boat Tour)",   city:"Capri",     day:"5 May",  cat:"experience", emoji:"🛥️", color:"#0F6E56", lat:40.5533, lng:14.2422},
+  {name:"Blue Grotto",                 city:"Capri",     day:"5 May",  cat:"experience", emoji:"💎", color:"#0F6E56", lat:40.5506, lng:14.2143},
+  {name:"Al Grottino",                 city:"Capri",     day:"5 May",  cat:"food",       emoji:"🍝", color:"#6B8F71", lat:40.5505, lng:14.2429},
+  {name:"Gardens of Augustus",         city:"Capri",     day:"5 May",  cat:"culture",    emoji:"🌿", color:"#8B4513", lat:40.5493, lng:14.2418},
+  {name:"Capri Town (Piazzetta)",      city:"Capri",     day:"5 May",  cat:"culture",    emoji:"💎", color:"#8B4513", lat:40.5504, lng:14.2430},
+  // AMALFI
+  {name:"Caffè Duomo, Amalfi",         city:"Amalfi",    day:"6 May",  cat:"food",       emoji:"☕", color:"#6B8F71", lat:40.6340, lng:14.6027},
+  {name:"Amalfi Cathedral",            city:"Amalfi",    day:"6 May",  cat:"culture",    emoji:"⛪", color:"#8B4513", lat:40.6341, lng:14.6023},
+  {name:"Taverna Buonvicino",          city:"Amalfi",    day:"6 May",  cat:"food",       emoji:"🍝", color:"#6B8F71", lat:40.6338, lng:14.6030},
+  {name:"Marina Grande Beach, Amalfi", city:"Amalfi",    day:"6 May",  cat:"experience", emoji:"🏖️", color:"#0F6E56", lat:40.6330, lng:14.6018},
+  // POSITANO
+  {name:"Positano Ferry Landing",      city:"Positano",  day:"8 May",  cat:"ferry",      emoji:"⛴️", color:"#1B4F8A", lat:40.6281, lng:14.4842},
+  {name:"Lo Guarracino",               city:"Positano",  day:"8 May",  cat:"food",       emoji:"🍋", color:"#6B8F71", lat:40.6275, lng:14.4847},
+  {name:"Fornillo Beach",              city:"Positano",  day:"8 May",  cat:"experience", emoji:"🏖️", color:"#0F6E56", lat:40.6272, lng:14.4832},
+  {name:"Franco's Bar",                city:"Positano",  day:"8 May",  cat:"bar",        emoji:"🌅", color:"#F2C94C", lat:40.6284, lng:14.4855},
+  {name:"Church of Santa Maria Assunta",city:"Positano", day:"8 May",  cat:"culture",    emoji:"⛪", color:"#8B4513", lat:40.6283, lng:14.4848},
+];
+
+function createMarkerIcon(emoji, color) {
+  return L.divIcon({
+    className: '',
+    html: '<div style="background:'+color+';width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.25)">'+emoji+'</div>',
+    iconSize: [36,36],
+    iconAnchor: [18,18],
+    popupAnchor: [0,-20]
+  });
+}
+
+function initMap() {
+  if (mapInstance) {
+    mapInstance.invalidateSize();
+    return;
+  }
+  var mapEl = document.getElementById('map');
+  if (!mapEl || typeof L === 'undefined') {
+    setTimeout(initMap, 300);
+    return;
+  }
+  mapInstance = L.map('map', {zoomControl:true}).setView([40.70, 14.35], 9);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution:'© <a href="https://openstreetmap.org">OpenStreetMap</a>',
+    maxZoom:19
+  }).addTo(mapInstance);
+  setTimeout(function(){
+    mapInstance.invalidateSize();
+    renderMapMarkers();
+    renderLocationList();
+  }, 200);
+}
+
+function renderMapMarkers() {
+  if (!mapInstance) return;
+  mapMarkers.forEach(function(m){ mapInstance.removeLayer(m); });
+  mapMarkers = [];
+  var filtered = activeFilter === 'all' ? mapLocations : mapLocations.filter(function(l){ return l.cat === activeFilter; });
+  filtered.forEach(function(loc) {
+    var marker = L.marker([loc.lat, loc.lng], {icon: createMarkerIcon(loc.emoji, loc.color)})
+      .addTo(mapInstance)
+      .bindPopup('<div class="pop-title">'+loc.emoji+' '+loc.name+'</div><div class="pop-cat">'+loc.city+'</div><div class="pop-day">'+loc.day+'</div>');
+    mapMarkers.push(marker);
+  });
+  if (mapMarkers.length) {
+    var group = L.featureGroup(mapMarkers);
+    mapInstance.fitBounds(group.getBounds().pad(0.15));
+  }
+}
+
+function renderLocationList() {
+  var list = document.getElementById('map-location-list');
+  if (!list) return;
+  var filtered = activeFilter === 'all' ? mapLocations : mapLocations.filter(function(l){ return l.cat === activeFilter; });
+  var cities = {};
+  filtered.forEach(function(loc) {
+    if (!cities[loc.city]) cities[loc.city] = [];
+    cities[loc.city].push(loc);
+  });
+  var html = '';
+  Object.keys(cities).forEach(function(city) {
+    html += '<div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:600;padding:14px 0 8px">'+city+'</div>';
+    cities[city].forEach(function(loc, i) {
+      html += '<div class="map-loc-card" onclick="flyTo('+loc.lat+','+loc.lng+',\''+loc.name.replace(/'/g,"\\'")+'\')">'
+        + '<div class="map-loc-dot" style="background:'+loc.color+'20;border:1px solid '+loc.color+'40">'+loc.emoji+'</div>'
+        + '<div><div class="map-loc-name">'+loc.name+'</div>'
+        + '<div class="map-loc-city">'+loc.city+'</div>'
+        + '<div class="map-loc-day">'+loc.day+'</div></div>'
+        + '</div>';
+    });
+  });
+  list.innerHTML = html;
+}
+
+function flyTo(lat, lng, name) {
+  if (!mapInstance) return;
+  mapInstance.flyTo([lat, lng], 16, {duration:1});
+  mapMarkers.forEach(function(m) {
+    var ll = m.getLatLng();
+    if (Math.abs(ll.lat - lat) < 0.0005 && Math.abs(ll.lng - lng) < 0.0005) {
+      setTimeout(function(){ m.openPopup(); }, 1000);
+    }
+  });
+  document.getElementById('map').scrollIntoView({behavior:'smooth'});
+}
+
+function filterMap(cat, btn) {
+  activeFilter = cat;
+  document.querySelectorAll('.map-fpill').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderMapMarkers();
+  renderLocationList();
+}
+
+// ─── BUCKET LIST ───────────────────────────────────────────────
+function toggleBucket(item) {
+  item.classList.toggle('done');
+  var all = document.querySelectorAll('.bucket-item').length;
+  var done = document.querySelectorAll('.bucket-item.done').length;
+  var pct = Math.round((done/all)*100);
+  document.getElementById('progress-fill').style.width = pct+'%';
+  document.getElementById('progress-text').textContent = done+' / '+all+' done';
+}
+
+// ─── MODALS ────────────────────────────────────────────────────
+function openAddActivity(e) {
+  if (e && e.stopPropagation) e.stopPropagation();
+  document.getElementById('modal-activity').classList.add('open');
+}
+function openAddMemory(){ document.getElementById('modal-memory').classList.add('open'); }
+function openAddNotif(){ document.getElementById('modal-notif').classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+function submitActivity() {
+  var name = document.getElementById('act-name').value.trim();
+  var time = document.getElementById('act-time').value.trim();
+  var detail = document.getElementById('act-detail').value.trim();
+  if (!name) return;
+  var day = itinData[activeCity][activeDayIdx];
+  day.items.push({time:time||'—',tag:'Custom',type:'card',dot:'',name:name,detail:detail,pills:[]});
+  ['act-name','act-time','act-detail'].forEach(function(id){ document.getElementById(id).value=''; });
+  closeModal('modal-activity');
+  buildTimeline();
+}
+
+function submitMemory() {
+  var title = document.getElementById('mem-title').value.trim(); if (!title) return;
+  var date = document.getElementById('mem-date').value.trim();
+  var emojis = ['🌊','🏛️','🍕','🌅','🏖️','🍋','🚢','📸'];
+  var bgs = ['#F0D5CC','#D4E5F7','#FEF7DC','#d4edda','#e8d5f7'];
+  var el = document.createElement('div');
+  el.className = 'memory-item';
+  el.innerHTML = '<div class="memory-img" style="background:'+bgs[Math.floor(Math.random()*bgs.length)]+'">'+emojis[Math.floor(Math.random()*emojis.length)]+'</div><div class="memory-caption"><div class="memory-cap-title">'+title+'</div><div class="memory-cap-date">'+date+'</div></div>';
+  var grid = document.getElementById('memory-grid');
+  grid.insertBefore(el, grid.lastElementChild);
+  ['mem-title','mem-date','mem-note'].forEach(function(id){ document.getElementById(id).value=''; });
+  closeModal('modal-memory');
+}
+
+function submitNotif() {
+  var title = document.getElementById('notif-title').value.trim(); if (!title) return;
+  var date = document.getElementById('notif-date').value.trim();
+  var msg = document.getElementById('notif-msg').value.trim();
+  var el = document.createElement('div');
+  el.className = 'notif-item';
+  el.innerHTML = '<div class="notif-dot"></div><div class="notif-item-icon">📌</div><div class="notif-item-body"><div class="notif-item-title">'+title+'</div><div class="notif-item-msg">'+msg+'</div><div class="notif-item-time">Trip reminder · '+date+'</div></div>';
+  document.getElementById('notif-list').prepend(el);
+  ['notif-title','notif-date','notif-msg'].forEach(function(id){ document.getElementById(id).value=''; });
+  closeModal('modal-notif');
+}
+
+document.querySelectorAll('.modal-overlay').forEach(function(o){
+  o.addEventListener('click', function(e){ if (e.target===this) this.classList.remove('open'); });
+});
+</script>
+</body>
+</html>
